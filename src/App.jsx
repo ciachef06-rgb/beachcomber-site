@@ -1,74 +1,120 @@
 import React, { useMemo, useState } from "react";
 import { motion } from "framer-motion";
 
-const menuItems = [
+const AIRBNB_URL = "https://www.airbnb.com/services/7089590";
+
+const sampleMenus = [
   {
-    category: "Signature Selections",
-    items: [
-      { name: "She Crab Soup", desc: "A rich, creamy Atlantic classic finished with sherry and seasoned to perfection.", price: "$10" },
-      { name: "Crab Cake Sandwich", desc: "Premium lump crab meat on a toasted artisan bun with spicy, creamy dynamite sauce.", price: "$20" },
-      { name: "VB Poutine Fries", desc: "Crispy Old Bay fries topped with our signature rich, creamy She Crab Soup.", price: "$12" },
-      { name: "Flounder Nuggets", desc: "Crispy, golden-fried Atlantic flounder served with lemon and house-made tartar sauce.", price: "$15" },
-      { name: "Catch of the Day", desc: "Fresh local seafood prepared seared, blackened, or fried. Ask about today’s local landing.", price: "Market" },
+    tab: "Autumn Evening",
+    title: "An Autumn Evening at the Coastal Table",
+    subtitle: "Four-Course Private Dining Experience",
+    courses: [
+      { label: "Course I", name: "Chesapeake Crab Cake", desc: "Lemon-herb aioli, shaved fennel and apple salad" },
+      { label: "Course II", name: "Prosciutto-Wrapped Fresh Mozzarella", desc: "Baby spinach, balsamic strawberry reduction" },
+      { label: "Course III", name: "Salmon en Papillote", desc: "Butternut squash, fennel, leeks, thyme and citrus-herb butter" },
+      { label: "Course IV", name: "Classic Crème Brûlée", desc: "Vanilla custard, caramelized sugar crust" },
     ],
   },
   {
-    category: "The Shrimp Trio",
-    items: [
-      { name: "Old Bay & Peach", desc: "Succulent shrimp seasoned with Old Bay and paired with savory-sweet bacon-peach chutney.", price: "$15" },
-      { name: "Teriyaki & Mango", desc: "Glazed teriyaki shrimp with vibrant mango sauce and a fresh jalapeño kick.", price: "$15" },
-      { name: "Spicy & Cucumber", desc: "Zesty shrimp balanced by a cool, creamy cucumber-yogurt raita.", price: "$15" },
+    tab: "Coastal Dining",
+    title: "A Coastal Dining Experience",
+    subtitle: "Four-Course Private Dining Experience",
+    courses: [
+      { label: "Course I", name: "Ahi Tuna Tartare", desc: "Cucumber, crispy wonton" },
+      { label: "Course II", name: "Seared Sea Scallops", desc: "Sweet corn purée, chive oil" },
+      { label: "Course III", name: "Seared Seasonal Catch", desc: "Parmesan risotto, asparagus, roasted cherry tomatoes" },
+      { label: "Course IV", name: "Classic Crème Brûlée", desc: "Vanilla custard, caramelized sugar crust" },
     ],
   },
   {
-    category: "Sides & Refreshments",
-    items: [
-      { name: "Beignet-Style Hushpuppies", desc: "Light, fluffy, slightly sweet hushpuppies with a delicate savory-sweet coastal texture.", price: "$6" },
-      { name: "Old Bay Fries", desc: "Crispy fries tossed with classic Old Bay seasoning.", price: "$5" },
-      { name: "Tangy Cole Slaw", desc: "Cool, creamy, and tangy slaw built to pair with seafood.", price: "$4" },
-      { name: "Kettle Chips", desc: "Simple, crunchy, and satisfying.", price: "4" },
-      { name: "Refreshments", desc: "Sweet tea, unsweet tea, assorted sodas, and bottled water.", price: "$2-3 " },
+    tab: "Evening with Friends",
+    title: "An Evening with Friends",
+    subtitle: "Four-Course Private Dining Experience",
+    courses: [
+      { label: "Course I", name: "Pan-Seared Sea Scallop", desc: "Parsnip purée, pistachios" },
+      { label: "Course II", name: "Handmade Butternut Squash Gnocchi", desc: "Brown butter, crispy sage, toasted pumpkin seeds" },
+      { label: "Course III", name: "Beef Tenderloin & Butter-Poached Lobster", desc: "Chimichurri, fingerling potatoes, sweet corn" },
+      { label: "Course IV", name: "Hazelnut Marshmallow S'more", desc: "Chocolate ganache, graham cracker" },
     ],
   },
-    {
-    category: "Kids Menu",
-    items: [
-      {
-        name: "Crispy Chicken Bites",
-        desc: "Golden-fried chicken bites served with fries and your choice of dipping sauce.",
-        price: "$8",
-      },
-      {
-        name: "Beachcomber Grilled Cheese",
-        desc: "Buttery toasted grilled cheese served with crispy fries.",
-        price: "$7",
-      },
-      {
-        name: "Popcorn Shrimp Basket",
-        desc: "Crispy popcorn shrimp served with fries and house-made cocktail sauce.",
-        price: "$9",
-      },
+  {
+    tab: "Winter Evening",
+    title: "A Winter Evening at the Coastal Table",
+    subtitle: "Five-Course Private Dining Experience",
+    courses: [
+      { label: "Course I", name: "Jumbo Lump Chesapeake Crab Cake", desc: "Lemon-herb aioli, shaved fennel, crisp apple, fresh herbs" },
+      { label: "Course II", name: "Pan-Seared Diver Scallop", desc: "Cauliflower purée, brown butter, preserved lemon, chive oil" },
+      { label: "Course III", name: "Pan-Roasted Duck Breast", desc: "Parsnip purée, cherry gastrique, roasted seasonal vegetables" },
+      { label: "Course IV", name: "Center-Cut Beef Tenderloin", desc: "Fondant potato, wild mushroom jus, glazed winter vegetables" },
+      { label: "Course V", name: "Vanilla Bean Panna Cotta", desc: "Spiced pear compote, toasted almond crumble, winter aromatics" },
     ],
+  },
+  {
+    tab: "Celebration Dinner",
+    title: "The Celebration Dinner",
+    subtitle: "Five-Course Private Dining Experience",
+    courses: [
+      { label: "Course I", name: "Chef's Amuse-Bouche", desc: "Seasonally inspired welcome bite" },
+      { label: "Course II", name: "Ahi Tuna Tartare", desc: "Cucumber, shallots, sesame, citrus-soy dressing, crispy wonton" },
+      { label: "Course III", name: "Herb-Crusted New Zealand Lamb", desc: "Creamy plantain mash, balsamic reduction, micro herbs" },
+      { label: "Course IV", name: "Seasonal Intermezzo", desc: "Mango or watermelon granita, fresh lime" },
+      { label: "Course V", name: "Grand Marnier Soufflé", desc: "Crème anglaise, seasonal berries" },
+    ],
+  },
+  {
+    tab: "Chef's Playground",
+    title: "CHEF'S PLAYGROUND — The Art & Science of Flavor",
+    subtitle: "",
+    intro: "A six-course tasting experience combining classical fine dining, molecular gastronomy and interactive tableside presentations.",
+    courses: [
+      { label: "Course I", name: "The Unexpected Bite", desc: "Parmesan tuile, whipped goat cheese mousse, roasted beetroot, raspberry caviar, pink peppercorn" },
+      { label: "Course II", name: "Umami", desc: "Roasted maitake mushrooms, crispy sushi rice, miso brown butter snow, liquid egg yolk sphere, scallion oil" },
+      { label: "Course III", name: "Fire & Silk", desc: "Roasted butternut squash velouté, lemongrass and ginger coconut espuma, toasted pumpkin seed crumble, fermented chili oil" },
+      { label: "Course IV", name: "The Art of Balance", desc: "Crispy-skinned duck breast, ginger-carrot silk, black sesame pommes Anna, charred broccolini, five-spice cherry caviar, smoked duck jus" },
+      { label: "Course V", name: "A Moment of Clarity", desc: "Liquid yuzu sphere, cucumber-mint granita, fresh mint air" },
+      { label: "Course VI", name: "Beautiful Contradictions", desc: "Dark chocolate crémeux, salted miso caramel pearls, black sesame glass, vanilla bean ice cream, extra virgin olive oil snow" },
+    ],
+  },
+  {
+    tab: "Create Your Own Adventure",
+    title: "Create Your Own Adventure — The 24-Ingredient Experience",
+    subtitle: "",
+    intro: "Your interactive Supper Club concept.",
+    stats: "8 Guests | 24 Ingredients | 6 Courses | 2 Twists",
+    body: "An interactive dining experience where guests participate in selecting the ingredients that will shape their evening's menu. There is no predetermined menu. Instead, the chef develops a six-course tasting experience around the selected ingredients, combining classical culinary techniques, creativity and modern gastronomy. Every dinner is different, and the guests become part of the creative process.",
+    courses: [],
   },
 ];
 
-const events = [
-  { title: "Virginia Beach Launch", date: "Targeting January 2027", location: "Virginia Beach and Hampton Roads" },
-  { title: "Private Catering", date: "Booking inquiries welcome", location: "Parties, corporate lunches, military events, and community gatherings" },
-  { title: "Pop-Ups & Partnerships", date: "Dates TBD", location: "Breweries, farmers markets, festivals, office parks, and beach-area events" },
+const reviews = [
+  { name: "Anthony", meta: "Airbnb guest · Washington, DC · October 2026", source: "Airbnb", quote: "Bobby was amazing. The meal he prepared had us wanting more. He prepared a restaurant quality meal with great service. He was professional and provided great detail for every course. I highly recommend his services." },
+  { name: "Dacia", meta: "Airbnb guest · Hampton, VA · September 2026", source: "Airbnb", quote: "I got this experience for my husband, who is also a chef, and we were completely blown away! Chef Bobby not only executed everything on time, but it was hot, it was full of flavor, and everything had me wanting more. I will definitely use him again and again... book him you will not be disappointed." },
+  { name: "Chris", meta: "Airbnb guest · Montreal · August 2026", source: "Airbnb" },
+  { name: "Sam", meta: "Airbnb guest · July 2026", source: "Airbnb", quote: "Amazing home chef! The food was fresh, delicious, and perfectly prepared. Professional, reliable, and left the kitchen spotless. Highly recommend for anyone looking for restaurant-quality meals at home!" },
+  { name: "Jacqueline", meta: "Airbnb guest · June 2026", source: "Airbnb", quote: "Chef Robert was amazing! Every single food he made for us was flavorful. My daughter has a dairy and egg allergy and he was able to make delicious food for her. The whole dinner table was quiet because we were just enjoying the food." },
+  { name: "Kenyn", meta: "Airbnb guest · Peoria, AZ · June 2026", source: "Airbnb" },
+  { name: "Jemel", meta: "Airbnb guest · New York · May 2026", source: "Airbnb" },
+  { name: "Eric Allen", meta: "Private Chef Manager · October 2026", source: "Private Chef Manager", detail: "Anniversary dinner — pan-seared cod and red wine-braised short ribs." },
 ];
 
-const navItems = ["Home", "Menu", "About", "Catering", "Locations", "Contact"];
+const galleryPhotos = [
+  { src: "/tablescape.jpg", alt: "A Beachcomber private dining table set with printed menus and slate plates", caption: "The table, set and ready" },
+  { src: "/chef-plating-mains.jpg", alt: "Chef Bobby plating lamb chops and steak on slate plates", caption: "Plating the main course" },
+  { src: "/appetizer-plates.jpg", alt: "Appetizer plates with soup spoons, beet squares, and crostini on black slate", caption: "First bites" },
+  { src: "/chef-dessert.jpg", alt: "Chef Bobby finishing dessert plates with whipped cream and fresh berries", caption: "Finishing dessert" },
+];
+
+const navItems = ["Home", "Menus", "About", "Catering", "Reviews", "Contact"];
 const socialLinks = [
-  { label: "Instagram", href: "https://instagram.com/vbbeachcomber" }
+  { label: "Instagram", href: "https://instagram.com/vbbeachcomber" },
+  { label: "Airbnb", href: AIRBNB_URL },
 ];
 
 function runBasicDataTests() {
-  console.assert(Array.isArray(menuItems), "menuItems should be an array");
-console.assert(menuItems.length === 4, "menuItems should have four menu categories");
-  console.assert(menuItems.some((group) => group.category === "Signature Selections"), "Signature Selections category should exist");
-  console.assert(menuItems.every((group) => Array.isArray(group.items) && group.items.length > 0), "Every menu category should contain at least one item");
-  console.assert(events.length === 3, "events should contain three cards");
+  console.assert(Array.isArray(sampleMenus), "sampleMenus should be an array");
+  console.assert(sampleMenus.length === 7, "sampleMenus should contain seven sample menus");
+  console.assert(sampleMenus.some((menu) => menu.title === "An Evening with Friends"), "An Evening with Friends menu should exist");
+  console.assert(reviews.length === 8, "reviews should contain eight reviews");
 }
 runBasicDataTests();
 
@@ -133,12 +179,12 @@ function SectionHeader({ eyebrow, title, children }) {
   );
 }
 
-function TrailerHeroArt() {
+function HeroArt() {
   return (
     <div className="overflow-hidden rounded-[2rem] shadow-2xl ring-1 ring-orange-200 bg-white">
       <img
-        src="/beachcomber-hero.png"
-        alt="Be@chcomber Seafood Trailer"
+        src="/chef-searing-scallops.jpg"
+        alt="Chef Bobby Scheve searing scallops at a private dinner in Virginia Beach"
         className="h-[360px] w-full object-cover object-center md:h-[460px]"
       />
     </div>
@@ -159,10 +205,14 @@ function Card({ children, className = "" }) {
   return <div className={`rounded-3xl border border-orange-100 bg-white/85 shadow-sm ${className}`}>{children}</div>;
 }
 
+function Stars() {
+  return <p className="text-lg tracking-[0.2em] text-[#E56419]" aria-label="5 out of 5 stars">★★★★★</p>;
+}
+
 export default function BeachcomberWebsite() {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [selectedCategory, setSelectedCategory] = useState("Signature Selections");
-  const currentMenu = useMemo(() => menuItems.find((group) => group.category === selectedCategory) || menuItems[0], [selectedCategory]);
+  const [selectedMenu, setSelectedMenu] = useState(sampleMenus[0].title);
+  const currentMenu = useMemo(() => sampleMenus.find((menu) => menu.title === selectedMenu) || sampleMenus[0], [selectedMenu]);
 
   return (
     <div id="top" className="min-h-screen bg-[#FFF4E2] text-[#07313B]">
@@ -189,17 +239,14 @@ export default function BeachcomberWebsite() {
     </nav>
 
     <a
-      href="
-        href="https://roaminghunger.com/bechcomber/"
-      target="_blank"
-      rel="noreferrer"
+      href="#contact"
       className="ml-20 hidden rounded-full bg-[#07313B] px-8 py-4 text-lg font-black text-white shadow-lg transition hover:bg-[#0F6170] md:inline-flex"
     >
       Book Catering
     </a>
 
     <a
-      href="https://www.airbnb.com/hosting/listings/service/7089590/view-your-service"
+      href={AIRBNB_URL}
       target="_blank"
       rel="noreferrer"
       className="ml-4 hidden rounded-full border border-[#07313B] bg-transparent px-8 py-4 text-lg font-black text-[#07313B] transition hover:bg-[#07313B] hover:text-white md:inline-flex"
@@ -231,16 +278,15 @@ export default function BeachcomberWebsite() {
       ))}
 
       <a
-        href="https://roaminghunger.com/bechcomber/"
-        target="_blank"
-        rel="noreferrer"
+        href="#contact"
+        onClick={() => setMobileOpen(false)}
         className="mt-3 block rounded-xl bg-[#07313B] px-3 py-3 text-center font-black text-white"
       >
         Book Catering
       </a>
 
       <a
-        href="https://www.airbnb.com/hosting/listings/service/7089590/view-your-service"
+        href={AIRBNB_URL}
         target="_blank"
         rel="noreferrer"
         className="mt-3 block rounded-xl border border-[#07313B] px-3 py-3 text-center font-black text-[#07313B]"
@@ -257,19 +303,19 @@ export default function BeachcomberWebsite() {
           <div className="relative mx-auto grid max-w-7xl items-center gap-12 md:grid-cols-[0.82fr_1.18fr]">
             <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
               <h1 className="font-serif text-6xl font-black leading-[0.98] tracking-tight text-[#07313B] md:text-8xl">
-                Chef-driven<br />Atlantic seafood<br /><span className="text-[#D85A1A]">on wheels.</span>
+                Private chef dining,<br />built around<br /><span className="text-[#D85A1A]">the moment.</span>
               </h1>
               <div className="mt-8 h-1 w-20 bg-[#E56419]" />
               <p className="mt-7 max-w-xl text-xl leading-9 text-[#142E36]">
-                The Be@chcomber is a Virginia Beach seafood trailer serving innovative coastal classics made with fresh, high-quality ingredients, friendly service, and a relaxed beachcomber spirit.
+                Beachcomber is a Virginia Beach private chef and catering company creating custom private dining, Supper Club experiences, celebrations, catered events, and culinary classes throughout Hampton Roads. Every menu is built around your guests — no two are ever the same.
               </p>
               <div className="mt-9 flex flex-col gap-4 sm:flex-row sm:items-center">
-                <Button href="#menu">View Our Menu</Button>
-                <Button href="#locations" variant="ghost" className="px-4">Find Us Today <span className="ml-2 text-[#E56419]">→</span></Button>
+                <Button href="#menus">View Sample Menus</Button>
+                <Button href="#contact" variant="ghost" className="px-4">Plan Your Event <span className="ml-2 text-[#E56419]">→</span></Button>
               </div>
             </motion.div>
             <motion.div initial={{ opacity: 0, x: 28 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.7, delay: 0.1 }}>
-              <TrailerHeroArt />
+              <HeroArt />
             </motion.div>
           </div>
         </section>
@@ -277,49 +323,98 @@ export default function BeachcomberWebsite() {
         <section className="bg-[#FFF8ED] px-5 py-14 md:px-8">
           <SectionHeader title="Coastal Flavor. Beachcomber Spirit." />
           <div className="mx-auto grid max-w-7xl gap-8 md:grid-cols-4 md:gap-0">
-            <FeatureCard icon="fish" title="Fresh & Local">We source the freshest seafood from trusted local fishermen whenever possible.</FeatureCard>
-            <FeatureCard icon="chef" title="Chef-Driven">Creative, chef-inspired dishes that celebrate bold flavors and coastal comfort.</FeatureCard>
-            <FeatureCard icon="palm" title="Beach Vibes">Laid-back service and a relaxed atmosphere that brings the beach to you.</FeatureCard>
-            <FeatureCard icon="anchor" title="Catering & Events">We bring the Be@chcomber experience to your private events and celebrations.</FeatureCard>
+            <FeatureCard icon="chef" title="Chef-Driven">Led by a Culinary Institute of America graduate with more than 20 years of culinary experience.</FeatureCard>
+            <FeatureCard icon="menu" title="Custom Menus">No fixed menu and no signature dish — every experience is built around your guests, occasion, and setting.</FeatureCard>
+            <FeatureCard icon="fish" title="Fresh & Scratch-Made">Great food starts with great ingredients and doing things the right way, from house-made sauces to thoughtfully prepared seafood.</FeatureCard>
+            <FeatureCard icon="palm" title="Hospitality First">Our goal is bigger than serving a meal. We want the food to become part of the memory.</FeatureCard>
           </div>
         </section>
 
-        <section id="menu" className="bg-white px-5 py-20 md:px-8">
-          <SectionHeader eyebrow="Menu" title="Chef-driven coastal classics with a modern twist.">Signature seafood, creative shrimp preparations, and Virginia Beach-inspired favorites built around freshness, speed, and flavor.</SectionHeader>
+        <section id="menus" className="bg-white px-5 py-20 md:px-8">
+          <SectionHeader eyebrow="Sample Menus" title="Menus built around your table.">These sample menus show the range of a Beachcomber private dining experience. Your menu is custom-built around your guests, so no two are ever the same — and because every menu is different, pricing is quoted per event rather than listed here.</SectionHeader>
           <div className="mx-auto max-w-5xl">
-            <div className="mb-8 flex flex-wrap justify-center gap-3">{menuItems.map((group) => <button key={group.category} type="button" onClick={() => setSelectedCategory(group.category)} className={`rounded-full px-5 py-3 text-sm font-black transition ${selectedCategory === group.category ? "bg-[#07313B] text-white shadow-lg shadow-orange-700/20" : "bg-[#FFF4E2] text-[#07313B] ring-1 ring-orange-200 hover:bg-orange-100"}`}>{group.category}</button>)}</div>
-            <div className="grid gap-5">{currentMenu.items.map((item) => <Card key={item.name} className="transition hover:-translate-y-1 hover:shadow-lg"><div className="flex flex-col justify-between gap-4 p-6 sm:flex-row sm:items-start"><div><h3 className="text-xl font-black text-[#07313B]">{item.name}</h3><p className="mt-2 max-w-2xl leading-7 text-[#1C2F35]">{item.desc}</p></div><p className="rounded-full bg-orange-100 px-4 py-2 text-sm font-black text-[#9D3C10]">{item.price}</p></div></Card>)}</div>
+            <div className="mb-8 flex flex-wrap justify-center gap-3">{sampleMenus.map((menu) => <button key={menu.title} type="button" onClick={() => setSelectedMenu(menu.title)} className={`rounded-full px-5 py-3 text-sm font-black transition ${selectedMenu === menu.title ? "bg-[#07313B] text-white shadow-lg shadow-orange-700/20" : "bg-[#FFF4E2] text-[#07313B] ring-1 ring-orange-200 hover:bg-orange-100"}`}>{menu.tab}</button>)}</div>
+            <Card>
+              <div className="p-6 md:p-10">
+                <h3 className="text-center font-serif text-3xl font-black tracking-tight text-[#07313B] md:text-4xl">{currentMenu.title}</h3>
+                {currentMenu.subtitle && <p className="mt-2 text-center text-sm font-black uppercase tracking-[0.25em] text-[#E56419]">{currentMenu.subtitle}</p>}
+                {currentMenu.intro && <p className="mx-auto mt-5 max-w-2xl text-center leading-7 text-[#1C2F35]">{currentMenu.intro}</p>}
+                {currentMenu.stats && <p className="mt-5 text-center text-lg font-black text-[#0F6170]">{currentMenu.stats}</p>}
+                {currentMenu.body && <p className="mx-auto mt-5 max-w-2xl text-center leading-7 text-[#1C2F35]">{currentMenu.body}</p>}
+                {currentMenu.courses.length > 0 && (
+                  <div className="mt-8 grid gap-5">
+                    {currentMenu.courses.map((course) => (
+                      <div key={course.label} className="border-b border-orange-100 pb-5 text-center last:border-b-0 last:pb-0">
+                        <p className="text-xs font-black uppercase tracking-[0.25em] text-[#E56419]">{course.label}</p>
+                        <h4 className="mt-1 text-xl font-black text-[#07313B]">{course.name}</h4>
+                        <p className="mt-1 leading-7 text-[#1C2F35]">{course.desc}</p>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </Card>
           </div>
         </section>
 
-        <section id="locations" className="bg-[#FFF4E2] px-5 py-20 md:px-8">
-          <SectionHeader eyebrow="Locations" title="Follow the trailer.">Built for rotating locations, private events, breweries, farmers markets, festivals, office parks, and Virginia Beach-area gatherings.</SectionHeader>
-          <div className="mx-auto grid max-w-6xl gap-5 md:grid-cols-3">{events.map((event) => <Card key={event.title}><div className="p-6"><Icon name="mapPin" className="mb-5 h-9 w-9 text-[#E56419]" /><h3 className="text-xl font-black">{event.title}</h3><p className="mt-3 font-semibold text-[#0F6170]">{event.date}</p><p className="mt-2 leading-7 text-[#1C2F35]">{event.location}</p></div></Card>)}</div>
-        </section>
-
-        <section id="about" className="bg-white px-5 py-20 md:px-8">
+        <section id="about" className="bg-[#FFF4E2] px-5 py-20 md:px-8">
           <div className="mx-auto grid max-w-7xl items-center gap-12 md:grid-cols-2">
             <div>
               <p className="mb-3 text-sm font-black uppercase tracking-[0.25em] text-[#E56419]">About</p>
-              <h2 className="font-serif text-5xl font-black tracking-tight text-[#07313B] md:text-6xl">A chef-led trailer with a Virginia Beach heart.</h2>
-              <p className="mt-6 text-lg leading-8 text-[#1C2F35]">The Be@chcomber was created to become a leading mobile seafood dining experience in Virginia Beach: fresh, approachable, creative, and rooted in the relaxed treasure-finding spirit of a true beachcomber.</p>
-              <p className="mt-4 text-lg leading-8 text-[#1C2F35]">Led by Executive Chef Bobby Scheve, a Culinary Institute of America graduate with more than 20 years in the food industry, the trailer combines culinary skill, speed, hospitality, and a menu designed to stand out from typical food trailer fare.</p>
+              <h2 className="font-serif text-5xl font-black tracking-tight text-[#07313B] md:text-6xl">Meet Chef Bobby Scheve of Beachcomber.</h2>
+              <p className="mt-6 text-lg leading-8 text-[#1C2F35]">Be@chcomber was created to bring memorable dining experiences to Virginia Beach and Hampton Roads: fresh, approachable, creative, and rooted in the relaxed treasure-finding spirit of a true beachcomber.</p>
+              <p className="mt-4 text-lg leading-8 text-[#1C2F35]">Led by Executive Chef Bobby Scheve, a Culinary Institute of America graduate with more than 20 years in the food industry, Be@chcomber brings culinary skill, hospitality, and menus designed around the people at your table — from intimate private dinners and Supper Club evenings to catered celebrations.</p>
+              <p className="mt-4 text-lg leading-8 text-[#1C2F35]">Be@chcomber is also a family business, built to create something meaningful that can grow alongside our family and become part of the Virginia Beach community for years to come.</p>
             </div>
-            <TrailerHeroArt />
+            <div className="overflow-hidden rounded-[2rem] shadow-2xl ring-1 ring-orange-200 bg-white">
+              <img
+                src="/chef-bobby.jpg"
+                alt="Chef Bobby Scheve in his kitchen in Virginia Beach"
+                className="h-[360px] w-full object-cover object-center md:h-[460px]"
+              />
+            </div>
           </div>
         </section>
 
         <section id="catering" className="bg-[#07313B] px-5 py-20 text-white md:px-8">
           <div className="mx-auto grid max-w-7xl gap-10 rounded-[2rem] bg-white/8 p-6 ring-1 ring-white/10 md:grid-cols-[0.9fr_1.1fr] md:p-10">
-            <div className="rounded-[1.5rem] bg-gradient-to-br from-[#0F6170] to-[#D85A1A] p-8"><Icon name="anchor" className="h-12 w-12" /><h2 className="mt-8 font-serif text-5xl font-black tracking-tight">Bring Be@chcomber to your event.</h2><p className="mt-5 leading-8 text-orange-50">Perfect for private parties, corporate lunches, command functions, weddings, breweries, festivals, farmers markets, neighborhood nights, and beach-area events.</p></div>
-            <div className="grid gap-4 md:grid-cols-2">{["Private parties", "Corporate lunches", "Command functions", "Breweries & wineries", "Festivals & markets", "Farmers markets"].map((item) => <div key={item} className="rounded-3xl bg-white/10 p-5 ring-1 ring-white/10"><p className="font-black">{item}</p><p className="mt-2 text-sm leading-6 text-orange-100">Custom service options available based on guest count, location, and menu needs.</p></div>)}</div>
+            <div className="rounded-[1.5rem] bg-gradient-to-br from-[#0F6170] to-[#D85A1A] p-8"><Icon name="anchor" className="h-12 w-12" /><h2 className="mt-8 font-serif text-5xl font-black tracking-tight">Bring Beachcomber to your event.</h2><p className="mt-5 leading-8 text-orange-50">Perfect for private parties, corporate events, command functions, weddings and rehearsal dinners, Supper Club evenings, and vacation rental dining across Virginia Beach and Hampton Roads.</p></div>
+            <div className="grid gap-4 md:grid-cols-2">{["Private parties", "Corporate events", "Command functions", "Weddings & rehearsal dinners", "Supper Club evenings", "Vacation rental dining"].map((item) => <div key={item} className="rounded-3xl bg-white/10 p-5 ring-1 ring-white/10"><p className="font-black">{item}</p><p className="mt-2 text-sm leading-6 text-orange-100">Custom service options available based on guest count, location, and menu needs.</p></div>)}</div>
+          </div>
+        </section>
+
+        <section id="reviews" className="bg-white px-5 py-20 md:px-8">
+          <SectionHeader eyebrow="Reviews" title="Five stars, every time.">Beachcomber holds a 5.0-star rating from guest reviews on Airbnb and Private Chef Manager. The photos below are from real Beachcomber private dinners.</SectionHeader>
+          <div className="mx-auto max-w-6xl">
+            <div className="mb-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {galleryPhotos.map((photo) => (
+                <figure key={photo.src} className="overflow-hidden rounded-3xl shadow-sm ring-1 ring-orange-100">
+                  <img src={photo.src} alt={photo.alt} className="h-64 w-full object-cover" />
+                  <figcaption className="bg-[#FFF8ED] px-4 py-3 text-center text-sm font-black text-[#07313B]">{photo.caption}</figcaption>
+                </figure>
+              ))}
+            </div>
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {reviews.map((review) => (
+                <Card key={review.name}>
+                  <div className="p-6">
+                    <Stars />
+                    <h3 className="mt-3 text-xl font-black text-[#07313B]">{review.name}</h3>
+                    <p className="mt-1 text-sm font-semibold text-[#0F6170]">{review.meta}</p>
+                    {review.quote && <p className="mt-3 leading-7 text-[#1C2F35]">&ldquo;{review.quote}&rdquo;</p>}
+                    {review.detail && <p className="mt-3 leading-7 text-[#1C2F35]">{review.detail}</p>}
+                  </div>
+                </Card>
+              ))}
+            </div>
+            <p className="mt-8 text-center leading-7 text-[#1C2F35]">Read the full reviews on <a href={AIRBNB_URL} target="_blank" rel="noreferrer" className="font-black text-[#E56419] underline underline-offset-4">Airbnb</a> and <a href="https://www.takeachef.com/en-us/chef/bobby-scheve" target="_blank" rel="noreferrer" className="font-black text-[#E56419] underline underline-offset-4">Private Chef Manager</a>.</p>
           </div>
         </section>
 
  <section id="contact" className="bg-[#FFF8ED] px-5 py-20 md:px-8">
           {/* Contact heading removed */}
           <div className="mx-auto grid max-w-6xl gap-8 md:grid-cols-[0.85fr_1.15fr]">
-            <Card><div className="space-y-6 p-6">{[{ icon: "mapPin", label: "Service Area", value: "Virginia Beach / Hampton Roads" }, { icon: "mail", label: "Email", value: "vbbeachcomber@gmail.com" }, { icon: "phone", label: "Phone", value: "(757) 386-1426" }].map((row) => <div key={row.label} className="flex gap-4"><Icon name={row.icon} className="h-6 w-6 text-[#E56419]" /><div><p className="font-black">{row.label}</p><p className="text-[#1C2F35]">{row.value}</p></div></div>)}</div></Card>
+            <Card><div className="space-y-6 p-6">{[{ icon: "mapPin", label: "Service Area", value: "Virginia Beach / Hampton Roads", href: null }, { icon: "mail", label: "Email", value: "vbbeachcomber@gmail.com", href: "mailto:vbbeachcomber@gmail.com" }, { icon: "phone", label: "Phone", value: "(757) 386-1426", href: "tel:+17573861426" }].map((row) => <div key={row.label} className="flex gap-4"><Icon name={row.icon} className="h-6 w-6 text-[#E56419]" /><div><p className="font-black">{row.label}</p>{row.href ? <a href={row.href} className="text-[#1C2F35] underline decoration-[#E56419] decoration-2 underline-offset-4 hover:text-[#E56419]">{row.value}</a> : <p className="text-[#1C2F35]">{row.value}</p>}</div></div>)}</div></Card>
             <Card>
               <div className="p-6">
                 <form
@@ -383,17 +478,7 @@ export default function BeachcomberWebsite() {
   <div className="mx-auto flex max-w-7xl flex-col justify-between gap-6 md:flex-row md:items-center">
     <Logo />
 
-    <div className="flex items-center gap-3">
-      <a
-        href="https://instagram.com/vbbeachvomber"
-        target="_blank"
-        rel="noreferrer"
-        className="rounded-full border border-orange-200 bg-white/70 px-4 py-2 text-sm font-black text-[#07313B] transition hover:bg-orange-100 hover:text-[#E56419]"
-      >
-        Instagram
-      </a>
-
-    </div>
+    <SocialLinks />
 
     <p className="text-sm font-semibold text-[#9D3C10]">
       © 2026 Be@chcomber LLC. All rights reserved.

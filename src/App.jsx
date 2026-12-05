@@ -156,7 +156,7 @@ function Logo() {
   return (
     <a href="#top" className="block leading-none text-[#07313B]">
       <div className="font-serif text-4xl font-black italic tracking-tight md:text-5xl">The</div>
-      <div className="-mt-3 font-serif text-5xl font-black italic tracking-tight md:text-6xl">Be@chcomber</div>
+      <div className="-mt-3 font-serif text-4xl font-black italic tracking-tight md:text-6xl">Be@chcomber</div>
       <div className="mt-1 text-center text-sm font-black uppercase tracking-[0.32em] text-[#E56419]">Virginia Beach</div>
     </a>
   );
@@ -218,7 +218,7 @@ export default function BeachcomberWebsite() {
     <div id="top" className="min-h-screen bg-[#FFF4E2] text-[#07313B]">
 <header className="sticky top-0 z-50 border-b border-orange-100 bg-[#FFF4E2]/95 backdrop-blur-xl">
   <div className="mx-auto flex max-w-7xl items-center px-5 py-5 md:px-8">
-    <div className="mr-20">
+    <div className="mr-4 md:mr-20">
       <Logo />
     </div>
 
@@ -361,7 +361,7 @@ export default function BeachcomberWebsite() {
           <div className="mx-auto grid max-w-7xl items-center gap-12 md:grid-cols-2">
             <div>
               <p className="mb-3 text-sm font-black uppercase tracking-[0.25em] text-[#E56419]">About</p>
-              <h2 className="font-serif text-5xl font-black tracking-tight text-[#07313B] md:text-6xl">Meet Chef Bobby Scheve of Beachcomber.</h2>
+              <h2 className="font-serif text-4xl font-black tracking-tight text-[#07313B] md:text-6xl">Meet Chef Bobby Scheve of Beachcomber.</h2>
               <p className="mt-6 text-lg leading-8 text-[#1C2F35]">Be@chcomber was created to bring memorable dining experiences to Virginia Beach and Hampton Roads: fresh, approachable, creative, and rooted in the relaxed treasure-finding spirit of a true beachcomber.</p>
               <p className="mt-4 text-lg leading-8 text-[#1C2F35]">Led by Executive Chef Bobby Scheve, a Culinary Institute of America graduate with more than 20 years in the food industry, Be@chcomber brings culinary skill, hospitality, and menus designed around the people at your table — from intimate private dinners and Supper Club evenings to catered celebrations.</p>
               <p className="mt-4 text-lg leading-8 text-[#1C2F35]">Be@chcomber is also a family business, built to create something meaningful that can grow alongside our family and become part of the Virginia Beach community for years to come.</p>
@@ -378,8 +378,8 @@ export default function BeachcomberWebsite() {
 
         <section id="catering" className="bg-[#07313B] px-5 py-20 text-white md:px-8">
           <div className="mx-auto grid max-w-7xl gap-10 rounded-[2rem] bg-white/8 p-6 ring-1 ring-white/10 md:grid-cols-[0.9fr_1.1fr] md:p-10">
-            <div className="rounded-[1.5rem] bg-gradient-to-br from-[#0F6170] to-[#D85A1A] p-8"><Icon name="anchor" className="h-12 w-12" /><h2 className="mt-8 font-serif text-5xl font-black tracking-tight">Bring Beachcomber to your event.</h2><p className="mt-5 leading-8 text-orange-50">Perfect for private parties, corporate events, command functions, weddings and rehearsal dinners, Supper Club evenings, and vacation rental dining across Virginia Beach and Hampton Roads.</p></div>
-            <div className="grid gap-4 md:grid-cols-2">{["Private parties", "Corporate events", "Command functions", "Weddings & rehearsal dinners", "Supper Club evenings", "Vacation rental dining"].map((item) => <div key={item} className="rounded-3xl bg-white/10 p-5 ring-1 ring-white/10"><p className="font-black">{item}</p><p className="mt-2 text-sm leading-6 text-orange-100">Custom service options available based on guest count, location, and menu needs.</p></div>)}</div>
+            <div className="min-w-0 rounded-[1.5rem] bg-gradient-to-br from-[#0F6170] to-[#D85A1A] p-8"><Icon name="anchor" className="h-12 w-12" /><h2 className="mt-8 break-words font-serif text-4xl font-black tracking-tight md:text-5xl">Bring Beachcomber to your event.</h2><p className="mt-5 leading-8 text-orange-50">Perfect for private parties, corporate events, command functions, weddings and rehearsal dinners, Supper Club evenings, and vacation rental dining across Virginia Beach and Hampton Roads.</p></div>
+            <div className="grid min-w-0 gap-4 md:grid-cols-2">{["Private parties", "Corporate events", "Command functions", "Weddings & rehearsal dinners", "Supper Club evenings", "Vacation rental dining"].map((item) => <div key={item} className="rounded-3xl bg-white/10 p-5 ring-1 ring-white/10"><p className="font-black">{item}</p><p className="mt-2 text-sm leading-6 text-orange-100">Custom service options available based on guest count, location, and menu needs.</p></div>)}</div>
           </div>
         </section>
 
